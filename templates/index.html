@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Editor - Lista Doble</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Text<span>Editor</span></h1>
+    <span class="badge">Lista Doble</span>
+  </header>
+
+  <div class="editor-wrapper">
+    <div class="editor-topbar">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+      <span class="editor-title">document.txt - editor de lista doblemente enlazada</span>
+    </div>
+    <div id="display-area" tabindex="0"></div>
+    <div class="status-bar">
+      <span>Caracteres: <b id="stat-len">0</b></span>
+      <span>Posicion cursor: <b id="stat-cur">0</b></span>
+      <span>&larr; &rarr; para mover cursor | Escribe para insertar | Backspace para borrar</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button data-action="move_start">Inicio</button>
+    <button data-action="move_left">Izquierda</button>
+    <button data-action="move_right">Derecha</button>
+    <button data-action="move_end">Fin</button>
+    <div class="spacer"></div>
+    <button class="danger" data-action="delete">Borrar</button>
+    <button class="danger" data-action="clear">Limpiar</button>
+  </div>
+
+  <div class="section-label">Estructura interna - lista doblemente enlazada</div>
+  <div class="diagram-scroll">
+    <svg id="diagram-svg" height="110"></svg>
+  </div>
+
+  <div class="log-box">
+    <div class="log-header">Registro de operaciones</div>
+    <ul id="log-list"></ul>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
